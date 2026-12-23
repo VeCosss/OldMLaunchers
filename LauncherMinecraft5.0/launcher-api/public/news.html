@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - Minecraft Launcher</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498db'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E" alt="logo">
+                <span>Minecraft Launcher</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Главная</a>
+                <a href="/news.html" class="active">Новости</a>
+                <a href="/mods.html">Моды</a>
+                <a href="/download.html" class="download-btn">Скачать</a>
+            </div>
+        </nav>
+
+        <div class="page-header">
+            <h1>Новости и обновления</h1>
+            <p class="subtitle">Все последние новости о лаунчере и Minecraft</p>
+        </div>
+
+        <div class="news-filters">
+            <button class="filter-btn active" onclick="filterNews('all')">Все</button>
+            <button class="filter-btn" onclick="filterNews('release')">Релизы</button>
+            <button class="filter-btn" onclick="filterNews('update')">Обновления</button>
+            <button class="filter-btn" onclick="filterNews('event')">События</button>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+            <!-- Новости загружаются через API -->
+        </div>
+
+        <footer>
+            <p>© 2024 Minecraft Launcher</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моды - Minecraft Launcher</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498db'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E" alt="logo">
+                <span>Minecraft Launcher</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Главная</a>
+                <a href="/news.html">Новости</a>
+                <a href="/mods.html" class="active">Моды</a>
+                <a href="/download.html" class="download-btn">Скачать</a>
+            </div>
+        </nav>
+
+        <div class="page-header">
+            <h1>Популярные моды</h1>
+            <p class="subtitle">Скачивай моды прямо из лаунчера</p>
+        </div>
+
+        <div class="mods-filters">
+            <input type="text" id="mod-search" class="search-input" placeholder="🔍 Поиск модов...">
+            
+            <div class="filter-group">
+                <span>Версия Minecraft:</span>
+                <select id="version-filter" class="filter-select">
+                    <option value="all">Все версии</option>
+                    <option value="1.20.4">1.20.4</option>
+                    <option value="1.20.1">1.20.1</option>
+                    <option value="1.19.2">1.19.2</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <span>Загрузчик:</span>
+                <select id="loader-filter" class="filter-select">
+                    <option value="all">Все</option>
+                    <option value="forge">Forge</option>
+                    <option value="fabric">Fabric</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mods-catalog" id="mods-catalog">
+            <!-- Моды загружаются через API -->
+        </div>
+
+        <footer>
+            <p>© 2024 Minecraft Launcher</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

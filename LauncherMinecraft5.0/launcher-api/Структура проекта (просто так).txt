@@ -1,0 +1,17 @@
+vecs-new-launcher/
+├── api/
+│   └── index.py
+├── public/
+│   ├── index.html          # Главная
+│   ├── news.html           # Новости
+│   ├── mods.html           # Моды
+│   ├── download.html       # Скачивание
+│   ├── style.css           # Стили
+│   └── script.js           # Скрипты
+├── data/
+│   ├── versions.json
+│   ├── news.json
+│   ├── mods.json
+│   └── builds.json
+├── vercel.json
+└── requirements.txt

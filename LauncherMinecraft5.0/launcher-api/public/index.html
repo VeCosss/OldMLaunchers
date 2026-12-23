@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Launcher - Главная</title>
+    <link rel="stylesheet" href="/style.css">
+    <meta name="description" content="Скачать Minecraft лаунчер с поддержкой модов и сборок">
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498db'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E" alt="logo">
+                <span>Minecraft Launcher</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="active">Главная</a>
+                <a href="/news.html">Новости</a>
+                <a href="/mods.html">Моды</a>
+                <a href="/download.html" class="download-btn">Скачать</a>
+            </div>
+        </nav>
+
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Minecraft Launcher</h1>
+                <p>Быстрый, удобный лаунчер с поддержкой всех версий, модов и сборок</p>
+                <div class="hero-buttons">
+                    <a href="/download.html" class="btn btn-primary">Скачать лаунчер</a>
+                    <a href="#features" class="btn btn-secondary">Узнать больше</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233498db' opacity='0.2'/%3E%3Ctext x='50' y='120' fill='white' font-size='20'%3EMinecraft%3C/text%3E%3C/svg%3E" alt="preview">
+            </div>
+        </section>
+
+        <!-- Особенности -->
+        <section id="features" class="features">
+            <h2>Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Быстрый запуск</h3>
+                    <p>Мгновенный запуск любой версии Minecraft</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Все версии</h3>
+                    <p>Vanilla, Forge, Fabric, OptiFine</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Моды и сборки</h3>
+                    <p>Устанавливай моды и создавай свои сборки</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Обход блокировок</h3>
+                    <p>Работает даже при проблемах с интернетом</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="total-versions">0</span>
+                <span class="stat-label">Версий</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-mods">0</span>
+                <span class="stat-label">Модов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-builds">0</span>
+                <span class="stat-label">Сборок</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-downloads">1500+</span>
+                <span class="stat-label">Скачиваний</span>
+            </div>
+        </section>
+
+        <!-- Последние новости -->
+        <section class="latest-news">
+            <h2>Последние новости</h2>
+            <div class="news-preview" id="news-preview">
+                <!-- Загружается через API -->
+            </div>
+            <a href="/news.html" class="btn btn-link">Все новости →</a>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 Minecraft Launcher. Все права защищены.</p>
+            <p>Неофициальный лаунчер для Minecraft</p>
+        </footer>
+    </div>
+
+    <script>
+        // Загружаем статистику с API
+        async function loadStats() {
+            try {
+                const versions = await fetch('/api/versions').then(r => r.json());
+                const mods = await fetch('/api/mods').then(r => r.json());
+                const builds = await fetch('/api/builds').then(r => r.json());
+                
+                document.getElementById('total-versions').textContent = 
+                    Object.values(versions).flat().length || 0;
+                document.getElementById('total-mods').textContent = mods.length || 0;
+                document.getElementById('total-builds').textContent = builds.length || 0;
+                
+                // Последние новости
+                const news = await fetch('/api/news').then(r => r.json());
+                const preview = document.getElementById('news-preview');
+                preview.innerHTML = '';
+                
+                news.slice(0, 3).forEach(item => {
+                    preview.innerHTML += `
+                        <div class="news-item">
+                            <h4>${item.title}</h4>
+                            <p>${item.description}</p>
+                            <small>${item.date}</small>
+                        </div>
+                    `;
+                });
+                
+            } catch (e) {
+                console.error('Ошибка загрузки:', e);
+            }
+        }
+        
+        loadStats();
+    </script>
+</body>
+</html>
