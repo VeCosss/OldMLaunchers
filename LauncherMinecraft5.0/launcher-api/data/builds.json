@@ -1,0 +1,11 @@
+[
+    {
+        "id": "tech-pack",
+        "name": "Техническая сборка",
+        "description": "Все технические моды",
+        "version": "1.20.1",
+        "loader": "forge",
+        "mods": ["jei", "create", "ae2"],
+        "downloads": 1500
+    }
+]

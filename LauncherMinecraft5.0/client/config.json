@@ -1,0 +1,70 @@
+{
+    "client": {
+        "version": "1.0.0",
+        "name": "Minecraft Launcher"
+    },
+    
+    "server": {
+        "api_url": "https://minecraftserver-production-c7e3.up.railway.app/api",
+        "timeout": 30,
+        "retry_count": 3
+    },
+    
+    "user": {
+        "default_username": "Player",
+        "save_last_username": true
+    },
+    
+    "minecraft": {
+        "default_ram": "4096M",
+        "max_ram": "16384M",
+        "min_ram": "1024M",
+        "java_path": "java",
+        "default_version": "1.20.1"
+    },
+    
+    "paths": {
+        "minecraft_dir": "./.minecraft",
+        "mods_dir": "./.minecraft/mods",
+        "logs_dir": "./logs",
+        "temp_dir": "./temp"
+    },
+    
+    "updater": {
+        "check_on_start": true,
+        "auto_download": false,
+        "channel": "stable"
+    },
+    
+    "proxy": {
+        "enabled": false,
+        "auto_detect": true,
+        "use_tor": false,
+        "proxy_list_urls": [
+            "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.json",
+            "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=10000&country=all&ssl=all&anonymity=all"
+        ]
+    },
+    
+    "features": {
+        "mods": true,
+        "builds": true,
+        "news": true,
+        "statistics": true,
+        "feedback": true,
+        "skins": false
+    },
+    
+    "ui": {
+        "theme": "dark",
+        "language": "ru",
+        "show_console": true,
+        "close_to_tray": true
+    },
+    
+    "debug": {
+        "enabled": false,
+        "log_level": "INFO",
+        "save_logs": true
+    }
+}

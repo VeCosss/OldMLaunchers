@@ -1,0 +1,1 @@
+python -m PyQt6.uic.pyuic -x G107_Castom.ui -o G107_Castom.py

@@ -1,0 +1,80 @@
+/* Основные стили */
+QMainWindow {
+    background-color: #1a1a2e;
+}
+
+QLabel {
+    color: #eeeeee;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+QPushButton {
+    background-color: #162447;
+    color: white;
+    border: 2px solid #0f3460;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+QPushButton:hover {
+    background-color: #1f4068;
+    border-color: #1b9ce5;
+}
+
+QPushButton#start_button {
+    background-color: #4CAF50;
+    border-color: #45a049;
+    font-size: 14px;
+}
+
+QPushButton#start_button:hover {
+    background-color: #45a049;
+}
+
+/* Вкладки */
+QTabWidget::pane {
+    border: 1px solid #393e46;
+    background-color: #222831;
+}
+
+QTabBar::tab {
+    background-color: #162447;
+    color: #eeeeee;
+    padding: 8px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+QTabBar::tab:selected {
+    background-color: #00adb5;
+    color: white;
+}
+
+/* Списки */
+QListWidget {
+    background-color: #222831;
+    border: 2px solid #393e46;
+    border-radius: 5px;
+    color: #eeeeee;
+    font-size: 13px;
+}
+
+QListWidget::item:selected {
+    background-color: #00adb5;
+    color: white;
+}
+
+/* Групповые рамки */
+QGroupBox {
+    border: 2px solid #393e46;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: bold;
+    color: #00adb5;
+    background-color: rgba(34, 40, 49, 0.7);
+}

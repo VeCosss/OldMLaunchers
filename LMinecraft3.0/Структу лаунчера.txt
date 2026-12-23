@@ -1,0 +1,7 @@
+minecraft_launcher/
+├── main.py                 # Главный файл лаунчера
+├── database.py             # Работа с базой данных
+├── version_manager.py      # Управление версиями (с вашими версиями)
+├── launcher.db             # База данных SQLite
+├── requirements.txt        # Зависимости
+└── style.css              # Стили (опционально)

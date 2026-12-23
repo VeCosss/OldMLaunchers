@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Launcher 3.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .launcher-container {
+            width: 1400px;
+            height: 900px;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            border: 1px solid #2a2a3e;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            background: #0f0f1f;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            -webkit-app-region: drag;
+            border-bottom: 1px solid #2a2a3e;
+        }
+
+        .title-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+
+        .title-bar-right {
+            display: flex;
+            gap: 5px;
+            -webkit-app-region: no-drag;
+        }
+
+        .window-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .window-btn:hover {
+            background: #2a2a3e;
+            color: #fff;
+        }
+
+        .window-btn.close:hover {
+            background: #e74c3c;
+        }
+
+        .window-btn.maximize:hover {
+            background: #27ae60;
+        }
+
+        /* Header */
+        .launcher-header {
+            background: linear-gradient(135deg, #16213e, #1a1a2e);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a3e;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #fff;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        .launcher-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .launcher-sidebar {
+            width: 220px;
+            background: #0f0f1f;
+            color: #fff;
+            padding: 20px 0;
+            border-right: 1px solid #2a2a3e;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 3px solid transparent;
+            color: #aaa;
+        }
+
+        .nav-item:hover {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: #1a1a2e;
+            border-left-color: #3498db;
+            color: #fff;
+        }
+
+        /* Content */
+        .launcher-content {
+            flex: 1;
+            padding: 25px;
+            background: #1a1a2e;
+            overflow-y: auto;
+            color: #fff;
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 400;
+            border-bottom: 1px solid #2a2a3e;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #0f0f1f;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2a2a3e;
+        }
+
+        .stat-card h3 {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .news-card {
+            background: #0f0f1f;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #2a2a3e;
+        }
+
+        .news-image {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-content {
+            padding: 15px;
+        }
+
+        .news-content h3 {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .news-content p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .news-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #3498db;
+            color: #fff;
+            font-size: 11px;
+            border-radius: 3px;
+            margin-top: 8px;
+        }
+
+        /* Version Filters */
+        .version-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            background: #0f0f1f;
+            border: 1px solid #2a2a3e;
+            color: #aaa;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #2a2a3e;
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background: #3498db;
+            color: #fff;
+            border-color: #3498db;
+        }
+
+        /* Version List */
+        .versions-container {
+            background: #0f0f1f;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .version-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .version-search {
+            flex: 1;
+            padding: 10px 15px;
+            background: #1a1a2e;
+            border: 1px solid #2a2a3e;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .version-list {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .version-category {
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .version-item {
+            background: #1a1a2e;
+            margin-bottom: 5px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .version-item:hover {
+            border-color: #3498db;
+        }
+
+        .version-item.selected {
+            background: #2c3e50;
+            border-color: #3498db;
+        }
+
+        .version-type {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+
+        .version-type.vanilla { background: #27ae60; color: #fff; }
+        .version-type.forge { background: #e67e22; color: #fff; }
+        .version-type.fabric { background: #9b59b6; color: #fff; }
+        .version-type.optifine { background: #f1c40f; color: #2c3e50; }
+        .version-type.snapshot { background: #e74c3c; color: #fff; }
+        .version-type.alpha { background: #95a5a6; color: #fff; }
+        .version-type.beta { background: #7f8c8d; color: #fff; }
+
+        .version-installed {
+            background: #3498db;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        /* Mods Grid */
+        .mods-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .mods-section {
+            background: #0f0f1f;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .mods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .mod-card {
+            background: #1a1a2e;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .mod-card h4 {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .mod-card p {
+            color: #aaa;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .mod-card .mod-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .mod-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        /* Builds Grid */
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .build-card {
+            background: #0f0f1f;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .build-card h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .build-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .build-meta span {
+            background: #1a1a2e;
+            padding: 3px 8px;
+            border-radius: 3px;
+        }
+
+        .build-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Settings */
+        .settings-container {
+            background: #0f0f1f;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .settings-group {
+            margin-bottom: 25px;
+        }
+
+        .settings-group h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2a2a3e;
+            padding-bottom: 8px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a3e;
+        }
+
+        .setting-item label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .setting-item input[type="text"],
+        .setting-item select {
+            width: 350px;
+            padding: 8px 12px;
+            background: #1a1a2e;
+            border: 1px solid #2a2a3e;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .setting-item input[type="range"] {
+            width: 350px;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .setting-help {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .browse-btn {
+            padding: 8px 12px;
+            background: #2a2a3e;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-success { background: #27ae60; color: #fff; }
+        .btn-danger { background: #e74c3c; color: #fff; }
+        .btn-warning { background: #f39c12; color: #fff; }
+
+        .btn-small {
+            padding: 4px 10px;
+            font-size: 11px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            color: #fff;
+            border: none;
+            padding: 15px 80px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Console */
+        .console-container {
+            background: #0f0f1f;
+            padding: 15px;
+            height: 450px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            border: 1px solid #2a2a3e;
+            border-radius: 8px;
+        }
+
+        .console-line {
+            padding: 4px 0;
+            border-bottom: 1px solid #1a1a2e;
+            font-size: 13px;
+            color: #ecf0f1;
+        }
+
+        .console-line.error { color: #e74c3c; }
+        .console-line.success { color: #2ecc71; }
+        .console-line.info { color: #3498db; }
+
+        /* Progress */
+        .play-button-container {
+            padding: 15px 25px;
+            background: #0f0f1f;
+            border-top: 1px solid #2a2a3e;
+            text-align: center;
+        }
+
+        .download-progress {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #2a2a3e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            margin-top: 5px;
+            color: #aaa;
+        }
+
+        /* Footer */
+        .launcher-footer {
+            background: #0f0f1f;
+            color: #666;
+            padding: 8px 20px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #2a2a3e;
+        }
+
+        /* Dialogs */
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .dialog {
+            background: #0f0f1f;
+            padding: 25px;
+            border-radius: 8px;
+            width: 400px;
+            border: 1px solid #2a2a3e;
+        }
+
+        .dialog h3 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .dialog input, .dialog select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: #1a1a2e;
+            border: 1px solid #2a2a3e;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .hidden { display: none; }
+        .flex { display: flex; gap: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a3e;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher-container">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498db'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E" width="20" height="20">
+                <span>Minecraft Launcher 3.0</span>
+            </div>
+            <div class="title-bar-right">
+                <button class="window-btn minimize" onclick="minimizeApp()">─</button>
+                <button class="window-btn maximize" onclick="maximizeApp()">□</button>
+                <button class="window-btn close" onclick="closeApp()">✕</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="launcher-header">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E">
+                <h1>Minecraft Launcher</h1>
+            </div>
+            <div class="user-info">
+                <span id="username-display">Player</span>
+                <div class="user-avatar">P</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="launcher-main">
+            <!-- Sidebar -->
+            <div class="launcher-sidebar">
+                <div class="nav-item active" data-section="news">📰 Новости</div>
+                <div class="nav-item" data-section="versions">📦 Версии</div>
+                <div class="nav-item" data-section="mods">🔧 Моды</div>
+                <div class="nav-item" data-section="builds">📚 Сборки</div>
+                <div class="nav-item" data-section="settings">⚙️ Настройки</div>
+                <div class="nav-item" data-section="console">💻 Консоль</div>
+            </div>
+
+            <!-- Content -->
+            <div class="launcher-content">
+                <!-- News Section -->
+                <div id="news-section" class="content-section">
+                    <h2>Новости Minecraft</h2>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>Всего версий</h3>
+                            <p id="total-versions">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Установлено</h3>
+                            <p id="installed-versions">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Модов</h3>
+                            <p id="total-mods">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Сборок</h3>
+                            <p id="total-builds">0</p>
+                        </div>
+                    </div>
+
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <div class="news-image" style="background: linear-gradient(135deg, #3498db, #9b59b6);"></div>
+                            <div class="news-content">
+                                <h3>Minecraft 1.20.4</h3>
+                                <p>Новые возможности для строительства</p>
+                                <span class="news-badge">Релиз</span>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-image" style="background: linear-gradient(135deg, #e67e22, #f39c12);"></div>
+                            <div class="news-content">
+                                <h3>Forge 47.1.0</h3>
+                                <p>Обновление для 1.20.1-1.20.4</p>
+                                <span class="news-badge">Forge</span>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-image" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);"></div>
+                            <div class="news-content">
+                                <h3>Fabric 0.15.11</h3>
+                                <p>Новая версия загрузчика</p>
+                                <span class="news-badge">Fabric</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Versions Section -->
+                <div id="versions-section" class="content-section hidden">
+                    <h2>Версии Minecraft</h2>
+                    
+                    <div class="version-filters" id="version-filters">
+                        <button class="filter-btn active" onclick="filterVersions('all')">Все</button>
+                        <button class="filter-btn" onclick="filterVersions('vanilla')">Vanilla</button>
+                        <button class="filter-btn" onclick="filterVersions('forge')">Forge</button>
+                        <button class="filter-btn" onclick="filterVersions('fabric')">Fabric</button>
+                        <button class="filter-btn" onclick="filterVersions('optifine')">OptiFine</button>
+                        <button class="filter-btn" onclick="filterVersions('snapshot')">Snapshots</button>
+                        <button class="filter-btn" onclick="filterVersions('alpha')">Alpha</button>
+                        <button class="filter-btn" onclick="filterVersions('beta')">Beta</button>
+                    </div>
+                    
+                    <div class="versions-container">
+                        <div class="version-controls">
+                            <input type="text" class="version-search" id="version-search" placeholder="🔍 Поиск версий...">
+                            <button class="btn btn-primary" onclick="backend.get_all_versions()">🔄</button>
+                        </div>
+                        <div class="version-list" id="version-list">
+                            <div class="version-item">Загрузка...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mods Section -->
+                <div id="mods-section" class="content-section hidden">
+                    <h2>Управление модами</h2>
+                    
+                    <div class="flex mb-20">
+                        <button class="btn btn-success" onclick="browseModFile()">📥 Установить мод из файла</button>
+                    </div>
+                    
+                    <div class="mods-container">
+                        <div class="mods-section">
+                            <h3>Популярные моды</h3>
+                            <div class="mods-grid" id="popular-mods-grid">
+                                <!-- Popular mods will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="mods-section">
+                            <h3>Установленные моды</h3>
+                            <div class="mods-grid" id="installed-mods-grid">
+                                <!-- Installed mods will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Builds Section -->
+                <div id="builds-section" class="content-section hidden">
+                    <h2>Сборки</h2>
+                    
+                    <div class="flex mb-20">
+                        <button class="btn btn-success" onclick="showCreateBuildDialog()">➕ Создать сборку</button>
+                    </div>
+
+                    <div class="builds-grid" id="builds-grid">
+                        <!-- Builds will be loaded here -->
+                    </div>
+
+                    <!-- Create Build Dialog -->
+                    <div id="create-build-dialog" class="hidden dialog-overlay">
+                        <div class="dialog">
+                            <h3>Создание сборки</h3>
+                            
+                            <input type="text" id="build-name" placeholder="Название сборки">
+                            
+                            <select id="build-version">
+                                <option value="1.20.4">1.20.4</option>
+                                <option value="1.20.2">1.20.2</option>
+                                <option value="1.20.1">1.20.1</option>
+                                <option value="1.19.4">1.19.4</option>
+                                <option value="1.19.2">1.19.2</option>
+                                <option value="1.18.2">1.18.2</option>
+                            </select>
+                            
+                            <select id="build-loader">
+                                <option value="vanilla">Vanilla</option>
+                                <option value="forge">Forge</option>
+                                <option value="fabric">Fabric</option>
+                            </select>
+                            
+                            <div class="dialog-buttons">
+                                <button class="btn btn-success" onclick="createBuild()">Создать</button>
+                                <button class="btn btn-danger" onclick="hideCreateBuildDialog()">Отмена</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings-section" class="content-section hidden">
+                    <h2>Настройки</h2>
+                    <div class="settings-container">
+                        <div class="settings-group">
+                            <h3>Основные</h3>
+                            
+                            <div class="setting-item">
+                                <label>Имя игрока</label>
+                                <input type="text" id="settings-username" value="Player">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Директория Minecraft</label>
+                                <div style="display: flex;">
+                                    <input type="text" id="minecraft-dir" value="C:/Users/User/AppData/Roaming/.minecraft">
+                                    <button class="browse-btn" onclick="browseMinecraftDir()">📁</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Путь к Java</label>
+                                <input type="text" id="java-path" value="java">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Оперативная память</label>
+                                <div>
+                                    <input type="range" id="ram-slider" min="1024" max="16384" step="512" value="4096">
+                                    <span id="ram-value">4096 MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>JVM аргументы</h3>
+                            <div class="setting-item">
+                                <label>Дополнительные аргументы</label>
+                                <input type="text" id="extra-args" value="-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions">
+                            </div>
+                            <div class="setting-help">
+                                <details>
+                                    <summary style="color: #3498db;">Подробнее</summary>
+                                    <ul style="margin-top: 8px;">
+                                        <li><code>-XX:+UseG1GC</code> - G1 сборщик мусора</li>
+                                        <li><code>-XX:MaxGCPauseMillis=50</code> - Макс. пауза GC</li>
+                                        <li><code>-Xmn...M</code> - Размер молодого поколения</li>
+                                    </ul>
+                                </details>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Запуск</h3>
+                            
+                            <div class="setting-item">
+                                <label>Полноэкранный режим</label>
+                                <input type="checkbox" id="fullscreen">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Скрывать лаунчер</label>
+                                <input type="checkbox" id="hide-launcher">
+                            </div>
+                        </div>
+
+                        <div class="flex" style="justify-content: flex-end;">
+                            <button class="btn btn-primary" onclick="saveSettings()">💾 Сохранить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Console Section -->
+                <div id="console-section" class="content-section hidden">
+                    <h2>Консоль</h2>
+                    <div class="console-container" id="console">
+                        <div class="console-line info">[INFO] Лаунчер запущен</div>
+                    </div>
+                    <div class="flex" style="margin-top: 10px;">
+                        <button class="btn btn-warning" onclick="clearConsole()">🗑️ Очистить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Play Button -->
+        <div class="play-button-container">
+            <button class="play-btn" onclick="launchGame()">🚀 ИГРАТЬ</button>
+            <div class="download-progress" id="downloadProgress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Загрузка: 0%</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="launcher-footer">
+            <p>Minecraft Launcher 3.0 | Vanilla • Forge • Fabric • OptiFine • Alpha • Beta</p>
+        </div>
+    </div>
+
+    <script>
+        let allVersions = [];
+        let builds = [];
+        let popularMods = [];
+        let installedMods = [];
+        let currentFilter = 'all';
+
+        function addToConsole(message) {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = 'console-line';
+            
+            if (message.includes('ERROR') || message.includes('Ошибка')) line.classList.add('error');
+            else if (message.includes('✅')) line.classList.add('success');
+            else line.classList.add('info');
+            
+            line.textContent = message;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function clearConsole() {
+            document.getElementById('console').innerHTML = '';
+            addToConsole('[INFO] Консоль очищена');
+        }
+
+        function updateVersions(data) {
+            try {
+                const versionsData = typeof data === 'string' ? JSON.parse(data) : data;
+                allVersions = versionsData.versions || [];
+                
+                const list = document.getElementById('version-list');
+                list.innerHTML = '';
+
+                let installed = 0;
+                let categories = {};
+
+                // Группируем по категориям
+                allVersions.forEach(v => {
+                    if (!categories[v.category]) {
+                        categories[v.category] = [];
+                    }
+                    categories[v.category].push(v);
+                    if (v.installed) installed++;
+                });
+
+                // Отображаем сгруппированные версии
+                for (let category in categories) {
+                    if (currentFilter !== 'all' && category.toLowerCase() !== currentFilter && 
+                        !category.toLowerCase().includes(currentFilter)) {
+                        continue;
+                    }
+                    
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'version-category';
+                    categoryDiv.textContent = category;
+                    list.appendChild(categoryDiv);
+                    
+                    categories[category].forEach(v => {
+                        const div = document.createElement('div');
+                        div.className = `version-item ${v.installed ? 'selected' : ''}`;
+                        div.dataset.version = v.version;
+                        div.dataset.loader = v.loader || 'vanilla';
+                        
+                        div.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span>${v.version}</span>
+                                <span class="version-type ${v.type}">${v.type}</span>
+                                ${v.installed ? '<span class="version-installed">✓</span>' : ''}
+                            </div>
+                            <div>
+                                <button class="btn btn-small btn-success" onclick="event.stopPropagation(); installVersion('${v.version}')">📥</button>
+                            </div>
+                        `;
+
+                        div.onclick = function() {
+                            document.querySelectorAll('.version-item').forEach(v => v.classList.remove('selected'));
+                            this.classList.add('selected');
+                        };
+
+                        list.appendChild(div);
+                    });
+                }
+
+                document.getElementById('total-versions').textContent = allVersions.length;
+                document.getElementById('installed-versions').textContent = installed;
+                
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function updateMods(data) {
+            try {
+                const modsData = typeof data === 'string' ? JSON.parse(data) : data;
+                popularMods = modsData.popular || [];
+                installedMods = modsData.installed || [];
+                
+                // Популярные моды
+                const popularGrid = document.getElementById('popular-mods-grid');
+                popularGrid.innerHTML = '';
+                
+                popularMods.forEach(mod => {
+                    const card = document.createElement('div');
+                    card.className = 'mod-card';
+                    card.innerHTML = `
+                        <h4>${mod.name}</h4>
+                        <p>${mod.description}</p>
+                        <div class="mod-meta">
+                            <span>${mod.version}</span>
+                            <span>${mod.loader}</span>
+                        </div>
+                        <div class="mod-actions">
+                            <button class="btn btn-small btn-success" onclick="installMod('${mod.name}', '${mod.version}', '${mod.loader.split(',')[0]}')">📥</button>
+                        </div>
+                    `;
+                    popularGrid.appendChild(card);
+                });
+                
+                // Установленные моды
+                const installedGrid = document.getElementById('installed-mods-grid');
+                installedGrid.innerHTML = '';
+                
+                if (installedMods.length === 0) {
+                    installedGrid.innerHTML = '<p style="color: #aaa;">Нет установленных модов</p>';
+                } else {
+                    installedMods.forEach(mod => {
+                        const card = document.createElement('div');
+                        card.className = 'mod-card';
+                        card.innerHTML = `
+                            <h4>${mod.name}</h4>
+                            <div class="mod-meta">
+                                <span>${mod.size} KB</span>
+                            </div>
+                            <div class="mod-actions">
+                                <button class="btn btn-small btn-danger" onclick="removeMod('${mod.name}')">🗑️</button>
+                            </div>
+                        `;
+                        installedGrid.appendChild(card);
+                    });
+                }
+                
+                document.getElementById('total-mods').textContent = installedMods.length;
+                
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function updateBuilds(data) {
+            try {
+                builds = typeof data === 'string' ? JSON.parse(data) : data;
+                
+                const grid = document.getElementById('builds-grid');
+                grid.innerHTML = '';
+
+                if (builds.length === 0) {
+                    grid.innerHTML = '<p style="color: #aaa; padding: 50px; text-align: center;">Нет созданных сборок</p>';
+                    return;
+                }
+
+                builds.forEach(build => {
+                    const card = document.createElement('div');
+                    card.className = 'build-card';
+                    
+                    card.innerHTML = `
+                        <h3>${build.name}</h3>
+                        <div class="build-meta">
+                            <span>${build.version}</span>
+                            <span class="version-type ${build.loader}">${build.loader}</span>
+                        </div>
+                        <p>Модов: ${build.mods?.length || 0}</p>
+                        <div class="build-actions">
+                            <button class="btn btn-primary btn-small" onclick="activateBuild('${build.name}')">Активировать</button>
+                            <button class="btn btn-success btn-small" onclick="addModToBuild('${build.name}')">+ Мод</button>
+                            <button class="btn btn-danger btn-small" onclick="deleteBuild('${build.name}')">🗑️</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                document.getElementById('total-builds').textContent = builds.length;
+                
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function updateProgress(percent, status) {
+            const progress = document.getElementById('downloadProgress');
+            const fill = document.getElementById('progressFill');
+            const text = document.getElementById('progressText');
+            
+            if (percent > 0) {
+                progress.style.display = 'block';
+                fill.style.width = percent + '%';
+                text.textContent = status || 'Загрузка: ' + percent + '%';
+            } else {
+                progress.style.display = 'none';
+            }
+        }
+
+        function filterVersions(filter) {
+            currentFilter = filter;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Обновляем отображение
+            updateVersions({versions: allVersions});
+        }
+
+        function installVersion(version) {
+            if (window.backend) {
+                window.backend.install_version(JSON.stringify({version: version}));
+            }
+        }
+
+        function installMod(modName, version, loader) {
+            if (window.backend) {
+                window.backend.install_mod(JSON.stringify({
+                    name: modName,
+                    version: version,
+                    loader: loader
+                }));
+            }
+        }
+
+        function removeMod(modName) {
+            if (window.backend && confirm('Удалить мод?')) {
+                window.backend.remove_mod(modName);
+            }
+        }
+
+        function browseModFile() {
+            if (window.backend) {
+                window.backend.browse_mod_file();
+            }
+        }
+
+        function showCreateBuildDialog() {
+            document.getElementById('create-build-dialog').classList.remove('hidden');
+        }
+
+        function hideCreateBuildDialog() {
+            document.getElementById('create-build-dialog').classList.add('hidden');
+        }
+
+        function createBuild() {
+            const name = document.getElementById('build-name').value;
+            const version = document.getElementById('build-version').value;
+            const loader = document.getElementById('build-loader').value;
+            
+            if (name && window.backend) {
+                window.backend.create_build(JSON.stringify({name, version, loader}));
+                hideCreateBuildDialog();
+                document.getElementById('build-name').value = '';
+            }
+        }
+
+        function deleteBuild(name) {
+            if (window.backend && confirm('Удалить сборку?')) {
+                window.backend.delete_build(name);
+            }
+        }
+
+        function activateBuild(name) {
+            if (window.backend) {
+                window.backend.activate_build(name);
+                addToConsole(`[INFO] Активация сборки: ${name}`);
+            }
+        }
+
+        function addModToBuild(buildName) {
+            if (window.backend) {
+                window.backend.add_mod_to_build(JSON.stringify({build_name: buildName}));
+            }
+        }
+
+        function launchGame() {
+            if (!window.backend) return;
+            
+            const selected = document.querySelector('.version-item.selected');
+            const version = selected ? selected.dataset.version : '1.20.1';
+            
+            launchGameWithVersion(version);
+        }
+
+        function launchGameWithVersion(version) {
+            const username = document.getElementById('settings-username').value;
+            const ram = document.getElementById('ram-slider').value + 'M';
+            const extraArgs = document.getElementById('extra-args')?.value || '';
+            
+            window.backend.launch_game(JSON.stringify({
+                version: version,
+                username: username,
+                ram: ram,
+                extra_args: extraArgs
+            }));
+        }
+
+        function saveSettings() {
+            if (!window.backend) return;
+            
+            const settings = {
+                username: document.getElementById('settings-username').value,
+                ram: document.getElementById('ram-slider').value + 'M',
+                minecraft_dir: document.getElementById('minecraft-dir').value,
+                java_path: document.getElementById('java-path').value,
+                extra_args: document.getElementById('extra-args').value,
+                fullscreen: document.getElementById('fullscreen').checked,
+                auto_hide: document.getElementById('hide-launcher').checked
+            };
+            
+            window.backend.save_settings(JSON.stringify(settings));
+            document.getElementById('username-display').textContent = settings.username;
+            addToConsole('[INFO] Настройки сохранены');
+        }
+
+        function browseMinecraftDir() {
+            if (window.backend) {
+                window.backend.browse_folder('minecraft').then(path => {
+                    if (path) document.getElementById('minecraft-dir').value = path;
+                });
+            }
+        }
+
+        function closeApp() {
+            if (window.backend) window.backend.close_app();
+        }
+
+        function minimizeApp() {
+            if (window.qt) window.qt.minimize();
+        }
+
+        function maximizeApp() {
+            if (window.qt) window.qt.maximize();
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                this.classList.add('active');
+                
+                const section = this.dataset.section;
+                document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(section + '-section').classList.remove('hidden');
+            });
+        });
+
+        // Search
+        document.getElementById('version-search')?.addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            document.querySelectorAll('.version-item').forEach(item => {
+                const text = item.querySelector('span').textContent.toLowerCase();
+                item.style.display = text.includes(search) ? 'flex' : 'none';
+            });
+        });
+
+        // RAM slider
+        document.getElementById('ram-slider')?.addEventListener('input', function(e) {
+            document.getElementById('ram-value').textContent = e.target.value + ' MB';
+        });
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('news-section').classList.remove('hidden');
+            
+            setTimeout(() => {
+                if (window.backend) {
+                    window.backend.get_all_versions();
+                    window.backend.get_mods();
+                    window.backend.get_builds();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

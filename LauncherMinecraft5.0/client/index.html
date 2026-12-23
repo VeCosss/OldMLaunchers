@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="launcher-container">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233498db'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E" width="20" height="20">
+                <span>Minecraft Launcher</span>
+            </div>
+            <div class="title-bar-right">
+                <button class="window-btn minimize" onclick="minimizeApp()">─</button>
+                <button class="window-btn maximize" onclick="maximizeApp()">□</button>
+                <button class="window-btn close" onclick="closeApp()">✕</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="launcher-header">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/%3E%3C/svg%3E">
+                <h1>Minecraft Launcher</h1>
+            </div>
+            <div class="user-info">
+                <div class="connection-status" id="connection-status">● Подключение...</div>
+                <span id="username-display">Player</span>
+                <div class="user-avatar">P</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="launcher-main">
+            <!-- Sidebar -->
+            <div class="launcher-sidebar">
+                <div class="nav-item active" data-section="news">📰 Новости</div>
+                <div class="nav-item" data-section="versions">📦 Версии</div>
+                <div class="nav-item" data-section="mods">🔧 Моды</div>
+                <div class="nav-item" data-section="builds">📚 Сборки</div>
+                <div class="nav-item" data-section="settings">⚙️ Настройки</div>
+                <div class="nav-item" data-section="console">💻 Консоль</div>
+            </div>
+
+            <!-- Content -->
+            <div class="launcher-content">
+                <!-- News Section -->
+                <div id="news-section" class="content-section">
+                    <h2>Новости Minecraft</h2>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>Всего версий</h3>
+                            <p id="total-versions">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Установлено</h3>
+                            <p id="installed-versions">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Модов</h3>
+                            <p id="total-mods">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Сборок</h3>
+                            <p id="total-builds">0</p>
+                        </div>
+                    </div>
+
+                    <div class="news-grid" id="news-grid"></div>
+                </div>
+
+                <!-- Versions Section -->
+                <div id="versions-section" class="content-section hidden">
+                    <h2>Версии Minecraft</h2>
+                    
+                    <div class="version-filters">
+                        <button class="filter-btn active" onclick="filterVersions('all')">Все</button>
+                        <button class="filter-btn" onclick="filterVersions('vanilla')">Vanilla</button>
+                        <button class="filter-btn" onclick="filterVersions('forge')">Forge</button>
+                        <button class="filter-btn" onclick="filterVersions('fabric')">Fabric</button>
+                        <button class="filter-btn" onclick="filterVersions('optifine')">OptiFine</button>
+                    </div>
+                    
+                    <div class="versions-container">
+                        <div class="version-controls">
+                            <input type="text" class="version-search" id="version-search" placeholder="🔍 Поиск версий...">
+                            <button class="btn btn-primary" onclick="window.backend?.get_all_versions()">🔄</button>
+                        </div>
+                        <div class="version-list" id="version-list"></div>
+                    </div>
+                </div>
+
+                <!-- Mods Section -->
+                <div id="mods-section" class="content-section hidden">
+                    <h2>Управление модами</h2>
+                    
+                    <div class="mods-container">
+                        <div class="mods-section">
+                            <h3>Популярные моды</h3>
+                            <div class="mods-grid" id="popular-mods-grid"></div>
+                        </div>
+                        
+                        <div class="mods-section">
+                            <h3>Установленные моды</h3>
+                            <div class="mods-grid" id="installed-mods-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Builds Section -->
+                <div id="builds-section" class="content-section hidden">
+                    <h2>Сборки</h2>
+                    <div class="builds-grid" id="builds-grid"></div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings-section" class="content-section hidden">
+                    <h2>Настройки</h2>
+                    <div class="settings-container">
+                        <div class="settings-group">
+                            <h3>Основные</h3>
+                            
+                            <div class="setting-item">
+                                <label>Имя игрока</label>
+                                <input type="text" id="settings-username" value="Player">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Директория Minecraft</label>
+                                <input type="text" id="minecraft-dir">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Путь к Java</label>
+                                <input type="text" id="java-path" value="java">
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Оперативная память</label>
+                                <div>
+                                    <input type="range" id="ram-slider" min="1024" max="16384" step="512" value="4096">
+                                    <span id="ram-value">4096 MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex" style="justify-content: flex-end;">
+                            <button class="btn btn-primary" onclick="saveSettings()">💾 Сохранить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Console Section -->
+                <div id="console-section" class="content-section hidden">
+                    <h2>Консоль</h2>
+                    <div class="console-container" id="console"></div>
+                    <div class="flex" style="margin-top: 10px;">
+                        <button class="btn btn-warning" onclick="clearConsole()">🗑️ Очистить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Play Button -->
+        <div class="play-button-container">
+            <button class="play-btn" onclick="launchGame()">🚀 ИГРАТЬ</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="launcher-footer">
+            <p>Minecraft Launcher 2024</p>
+        </div>
+    </div>
+
+    <!-- Подключаем WebChannel и JS -->
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
